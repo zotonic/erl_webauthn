@@ -2,11 +2,14 @@
 
 Standalone Erlang/OTP 27+ library with no external dependencies.
 
-Run `rebar3 compile`, `rebar3 eunit` and `rebar3 dialyzer` from this directory.
+Run `make` to compile with rebar3 and `make test` to run EUnit.
+Use `make check` for EUnit, both [browser suites](#browser-integration-tests)
+and Dialyzer. Run `make docs` to generate the API documentation and guides
+in `doc/`.
 
 Read the [security integration guide](SECURITY.md) before deploying.
 
-[GitHub Actions](.github/workflows/ci.yml) runs EUnit and the headless Chrome
+[GitHub Actions](https://github.com/zotonic/erl_webauthn/actions/workflows/ci.yml) runs EUnit and the headless Chrome
 and Firefox suites on OTP 27, 28 and 29 for every pull request and push to
 `main`, including merges. OTP 29 also runs Dialyzer. Real-device checks
 remain manual.
@@ -35,7 +38,7 @@ Run from the project root with Node.js 22+ and a recent Chrome or Chromium
 supporting the WebAuthn JSON conversion methods. No npm install is needed.
 
 ```sh
-rebar3 compile && node test/browser/run.mjs
+make chrome
 ```
 
 The runner uses Google Chrome in `/Applications` on macOS and `chromium`
@@ -74,7 +77,7 @@ profile and a virtual USB authenticator. Set `FIREFOX_BIN` to override the
 executable. Both runners check challenge mismatch and signature tampering.
 
 ```sh
-rebar3 compile && node test/browser/run.mjs firefox
+make firefox
 ```
 
 EUnit includes seeded parser properties and concurrent lifecycle tests.
