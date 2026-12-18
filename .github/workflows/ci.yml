@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: OTP ${{ matrix.otp }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        otp: ['27', '28', '29']
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: ${{ matrix.otp }}
+          rebar3-version: '3.28.0'
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Compile
+        run: rebar3 compile
+
+      - name: EUnit
+        run: rebar3 eunit
+
+      - name: Chrome WebAuthn
+        env:
+          CHROME_BIN: google-chrome
+        run: |
+          google-chrome --version
+          node test/browser/run.mjs
+
+      - name: Firefox WebAuthn
+        run: |
+          firefox --version
+          node test/browser/run.mjs firefox
+
+      - name: Dialyzer
+        if: matrix.otp == '29'
+        run: rebar3 dialyzer

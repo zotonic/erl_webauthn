@@ -1,0 +1,8 @@
+{application, erl_webauthn, [
+    {description, "WebAuthn primitives for Erlang"},
+    {licenses, ["Apache-2.0"]},
+    {vsn, git},
+    {registered, []},
+    {applications, [kernel, stdlib, crypto]},
+    {modules, []}
+]}.
